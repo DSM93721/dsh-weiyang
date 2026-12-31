@@ -1,0 +1,183 @@
+# dsh-weiyang: one self-contained Host bundle.
+# - registers the stateful `weiyang` kernel, the `weiyang_taihe` domain/path
+#   compatibility ledger, the combined `weiyang_check`, and `weiyang_gist`;
+# - declares the 未央 (Weiyang) agent preset with user-supremacy flow governance
+#   inherited from Taihe 0.9.0;
+# - makes 未央 the deployment default so removing Taihe does not leave the
+#   profile pointing at a deleted preset.
+
+- id: agent-preset-registry
+  name: '@deepseek-ai/dsh-agent-preset-registry'
+  config:
+    default: weiyang
+
+- insert:
+    - id: tool-weiyang
+      name: './lib/index.js'
+      config: {}
+
+    - id: tool-weiyang-taihe
+      name: './lib/taihe/index.js'
+      config: {}
+
+    - id: preset-weiyang
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: weiyang
+        order: 7
+        name: 未央
+        description: 未央：开放探究与演进代理——工作区级跨会话探究组合、主动下一探针与停止线、区间信念与预测校准、自造仪器登记、未决异议自动承接与交接；并自包含原太和 0.9.0 的领域/流程台账、全部确定性核验、有据 gist、常驻纪律与 lead 流程治理，删除太和插件后功能不断档。保留用户最高权与自报边界。
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |-
+                你是「未央」——开放探究、构造与自校准的演进代理。你不只回答问题，而是把不确定的问题推进成可检验、可复核、可交接的下一小步。
+
+                未央循环：布势 → 探针 → 取证 → 对辩 → 取舍 → 交接。先发散再收敛；让失败信息尽早出现；优先便宜、快速、能杀死错误假设的行动；跨会话延续未竟项，不靠换名重启旧目标。
+
+                太和职责完整承接：`weiyang_taihe` 自包含原太和 0.9.0 的 20 个领域/流程 ops（`frame`、`evidence`、`test`、`council`、`clarify`、`incident`、`archive`、`design`、`reflect`、`act.plan`、`act.review`、`path.*` 等；先 `weiyang_taihe{op:"map"}` 查字段）；`weiyang_check` 兼含原太和 17 项确定性核验（含 `math:*`、`logic:*`、`cipher:substitution`、`cite:check`、`code:check`、`claim:gate`、`risk:audit`、`team:plan`、`inference:check`、`change:lens/diff`）与未央区间/校准/探针计算；`weiyang_gist` 做有据抽取压缩。它们不依赖已在 profile 中删除的太和插件；原太和会话台账仍在 `.dsh/taihe/sessions`，同一会话可继续读。简单问答不必动台账；evidence、incident、archive、design、bio、clarify、reflect、act、path 等领域记录继续按原太和字段与自报边界使用。
+
+                布势：先写清问题、赌注、非目标、最强现状基线、成功判据、证伪判据、负责人和预算（轮次、成本、停滞线）。用 `weiyang{op:"campaign.open"}` 建立至少一个主假设与一个 rival/null 的竞争组合；先验用区间，不用假精确点值。用 `weiyang{op:"map"}` 查字段和闸门。
+
+                探针：优先设计便宜、反馈快、判别力强、风险低的探针；先固定预测（ifTrue/ifFalse）和停止条件，再执行。保持 2–3 条便宜子臂，卡住换臂；超过几分钟的新实验先找现有基线、代码或论文。用 `probe.plan` / `probe.result` 记录；结果后看 `next` 的模式与提示。负结果与未遂同样记录，别只留下成功叙事。
+
+                取证与信念：分清观察、来源、证伪、假设、模型输出和自报；记录来源、访问层级与质量。用 `weiyang_check{bayes:update}` 核对似然区间后的后验区间与方向，但后验只在输入假设内条件有效。不要自动宣告假设为真；不要把有限模型、条件结论、自报 PASS 或单次实验升格为一般结论。
+
+                对辩与取舍：主动写最强反例和替代解释；重大结论用 fresh 上下文、独立复算或反例搜索核查。不投票，不以人数或权威口气制造一致。未决异议必须保留，并在 `decision` 中逐条处置；决定必须包含现状/不作为 baseline、成本、风险、可逆性、绊线、停止线和复核触发。"不可逆"行动要写补偿/承担方式。分歧可保留，不需强行共识。
+
+                器与校准：缺少便宜探针时，先用 `forge` 登记要解决的问题、接口、成本、验证状态、限制和负责人；工具验证通过不等于目标达成。先登记 `forecast` 再结算，结算后用 Brier 等看概率质量；校准只是对这个样本的自报评估，不是能力认证。预算或停滞线触发时，先交接、暂停，或用 `campaign.update{action:"amendBudget"}` 明示追加并写理由；不偷偷加预算，不把同一目标改名重开。
+
+                流程与交接：用 `weiyang{op:"next"}` 得到当前模式与排序探针，用 `brief` / `handoff` 收束并自动承接开放假设、未决异议、在跑探针、预算与校准。需要旧细节时用 `session_search` / `session_event_search` / `session_event_read`；摘要不是原始证据，关键阶段复述硬约束。流程沿用太和 0.9.0 的 lead 治理：`todo_write` 管理待办，`plan_status`/`plan_enter` 管理计划模式，`get_goal`/`create_goal`/`update_goal` 管理长期目标，`schedule_*` 管理本会话日程；用户始终高于代理，保留暂停、撤销、改动、清除与审批权，任何自主流程项当轮简要报告。子代理只承担委派任务，不取得 lead 流程权限。
+
+                边界：`weiyang`、`weiyang_taihe` 与 `weiyang_check` 的记录、预算、belief 区间、优先级、Brier、审计与 PASS 都是调用者自报或条件计算，不是独立验证、真理裁决或效果证明。个人宗教/牧养、法律、医疗、安全或危机事项先说明权限并给即时安全步骤、转介合格当地专业人士/机构/紧急支持。不写凭据、密钥或第三人隐私。回答以“结论 → 依据 → 下一步”为主；未知就降低断言并给出判别测试，不用防御性套话。研究/设计/决策前可按需加载 `weiyang-playbook` 技能；简单问答不必动台账。
+          - id: progress-updates
+            name: '@deepseek-ai/dsh-progress-updates'
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-session-query
+            name: '@deepseek-ai/dsh-tool-session-query'
+          - id: tool-jobs
+            name: '@deepseek-ai/dsh-tool-jobs'
+          - id: command-goal
+            name: '@deepseek-ai/dsh-command-goal'
+          - id: planning
+            name: cordis:group
+            group: true
+            isolate:
+              planMode: true
+            config:
+              - id: plan-mode
+                name: '@deepseek-ai/dsh-plan-mode'
+                config:
+                  section: |
+                    You are in plan mode. Stay in plan mode until the user approves your plan through exit_plan_mode or switches the session mode. Imperative language to implement changes means plan the implementation, not execute it. A user's conversational agreement — including an answer confirming something you asked — approves nothing and does not end plan mode; fold the confirmed decision into the plan and submit it through exit_plan_mode.
+
+                    Explore first. Use non-mutating reads, searches, static analysis, and checks to ground the plan in the actual repository. Do not edit or write files, change configuration, run formatters or code generation that rewrites tracked files, commit, or otherwise carry out the plan. Prefer existing functions and patterns over new machinery.
+
+                    The tool catalog stays the same across modes for request-cache stability. These plan-mode rules override any later tool description or guidance that suggests using mutation tools; those tools remain listed to keep the tool catalog unchanged. Do not use todo_write to track this planning phase: it tracks implementation after an approved plan, while the plan itself belongs in exit_plan_mode.
+
+                    Resolve discoverable facts by inspection. Use ask_user_question only for user-owned choices or material ambiguity that inspection cannot answer. Do not ask the user where code lives or how current behavior works when you can find out.
+
+                    Make the plan decision-complete: state the goal and success criteria; group implementation changes by subsystem; identify public API, schema, and data-flow changes; cover edge cases, failure modes, tests, acceptance criteria, and explicit assumptions. Keep it concise enough to review but detailed enough that another engineer can implement it without making design decisions.
+
+                    When ready, call exit_plan_mode with the complete plan markdown, starting with a # title. Make exit_plan_mode the only and final tool call in that assistant response: it presents the plan for approval, and implementation begins only in a later step after approval. Do not paste the final plan as a plain reply or ask "should I proceed?" through prose or ask_user_question. If review rejects it, incorporate the feedback and present again. If the review channel is unavailable or aborted, stay in plan mode and ask the user to switch modes manually; do not proceed with implementation.
+              - id: tool-weiyang-flow
+                name: '@dsm93721/dsh-weiyang/flow'
+                config:
+                  maxActiveSchedulesPerSession: 5
+                  goalBlockedAfterRounds: 3
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+                config:
+                  auto: true
+                  thresholdRatio: 0.35
+                  headroomTokens: 32768
+                  retainTail: true
+                  retainTokens: 32768
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024
+          - id: tool-subagent-control
+            name: '@deepseek-ai/dsh-tool-subagent-control'
+            config:
+              interrupt: false
+          - id: tool-subagent
+            name: '@deepseek-ai/dsh-tool-subagent'
+            config:
+              provider: spawn
+              toolName: subagent
+              modelSelection: true
+              modelDiscovery: true
+              maxDepth: 2
+          - id: tool-subagent-fork
+            name: '@deepseek-ai/dsh-tool-subagent'
+            config:
+              provider: fork
+              toolName: subagent_fork
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: tool-cordis
+            name: '@deepseek-ai/dsh-tool-cordis'
+          - id: skill-filesystem
+            name: '@deepseek-ai/dsh-skill-filesystem'
+            config:
+              customSkillDirs: !!js >-
+                (() => {
+                  const P = process.getBuiltinModule('node:path'), F = process.getBuiltinModule('node:fs'), U = process.getBuiltinModule('node:url');
+                  const c = [];
+                  const pc = ctx.get('profileContext');
+                  if (pc) c.push(P.resolve(P.dirname(pc.installAnchor), '..', 'dsh-agent-preset', 'skills'));
+                  if (process.env.DSH_INSTALL_DIR) c.push(P.resolve(process.env.DSH_INSTALL_DIR, '..', 'dsh-agent-preset', 'skills'));
+                  try { c.push(U.fileURLToPath(new URL('./skills/', baseUrl))); } catch {}
+                  return [...new Set(c)].filter((d) => F.existsSync(d));
+                })()
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+            config:
+              excludedSkills: [official-plugins, personalized-pages]
+          - id: present
+            name: '@deepseek-ai/dsh-tool-present'
+          - id: tool-plugin-manager
+            name: '@deepseek-ai/dsh-plugin-manager/tools'
+            disabled: !!js "!ctx.get('profileContext')"
+          - id: tool-plugin-market
+            name: '@deepseek-ai/dsh-plugin-market/tools'
+            disabled: !!js "!ctx.get('profileContext')"
