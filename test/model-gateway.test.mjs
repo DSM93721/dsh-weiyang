@@ -208,16 +208,24 @@ test('selectEligible hard-filters tools, vision, reasoning and context; images p
 });
 
 test('listModels, describeModels and static check expose availability without network calls', async () => {
+  const hasUndefined = (value) => {
+    if (value === undefined) return true;
+    if (Array.isArray(value)) return value.some(hasUndefined);
+    if (value && typeof value === 'object') return Object.values(value).some(hasUndefined);
+    return false;
+  };
   const { adapter, fake } = makeAdapter();
   const list = await executeModels(adapter, { op: 'list' });
   assert.equal(list.ok, true);
   assert.equal(list.network, false);
   assert.equal(list.models[0].targets.length, 2);
   assert.match(list.text, /deepseek|up-a\/flash/);
+  assert.equal(hasUndefined(list), false);
   const check = await executeModels(adapter, { op: 'check' });
   assert.equal(check.ok, true);
   assert.equal(check.verified, false);
   assert.equal(check.network, false);
+  assert.equal(hasUndefined(check), false);
   assert.match(check.warnings.join('\n'), /tools 支持来自配置声明/);
   assert.equal(fake.calls.length, 0);
   const filtered = await executeModels(adapter, { op: 'check', args: { model: 'missing' } });

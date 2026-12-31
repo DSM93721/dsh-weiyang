@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "未央 · 演化与模型网关",
-    "description": "面向 DeepSeek Harness 的自进化插件工坊：用一个 blueprint 生成新的 DSH 插件、agent 预设与底层运行时契约，并按代演化；附带声明式 weiyang 模型网关与 weiyang_models 静态目录工具。工程工具包与 weiyang-playbook 技能位于独立插件 @dsm93721/dsh-weiyang-engineering，两包的行、工具与预设不重合。",
+    "title": "未央元神",
+    "description": "面向 DeepSeek Harness 的自进化插件工坊：用 blueprint 生成 DSH 插件、agent 预设与运行时契约，并在冻结基因型上用有界、脱敏、可回滚的表观层发育；附带声明式 weiyang 模型网关与 weiyang_models 静态目录工具。工程工具位于独立插件 @dsm93721/dsh-weiyang-engineering（不注册预设），两包的行与工具不重合。",
     "detail": "docs/DETAIL.md"
   }
 }

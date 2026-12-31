@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Weiyang · Evolution & Model Gateway",
-    "description": "A self-evolving plugin foundry for DeepSeek Harness: turn one blueprint into a new DSH bundle with a Host plugin, an agent preset and a runtime contract, then evolve generations. Includes a declarative weiyang model gateway and the read-only weiyang_models catalog. Engineering tools and the weiyang-playbook skill live in the separate @dsm93721/dsh-weiyang-engineering plugin; row ids, tools and presets do not overlap.",
+    "title": "Weiyang Yuanshen",
+    "description": "A self-evolving plugin foundry for DeepSeek Harness: turn one blueprint into a DSH bundle with a Host plugin, an agent preset and a runtime contract, then develop through a frozen genotype plus a bounded, redacted, reversible epigenome. Includes a declarative weiyang model gateway and the read-only weiyang_models catalog. Engineering tools live in the separate @dsm93721/dsh-weiyang-engineering plugin (no agent preset); row ids and tool names do not overlap.",
     "detail": "docs/DETAIL.md"
   }
 }

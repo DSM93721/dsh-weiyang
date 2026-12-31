@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { verifyGenome } from '../lib/genome.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const pkgDir = path.resolve(here, '..');
@@ -17,7 +18,7 @@ const anchor = [process.env.DSH_INSTALL_DIR || '', exeAnchor].find((candidate) =
 }) || '';
 
 check('manifest-name', manifest.name === '@dsm93721/dsh-weiyang', manifest.name);
-check('manifest-version', manifest.version === '0.4.0', manifest.version);
+check('manifest-version', manifest.version === '0.5.0', manifest.version);
 check('manifest-bundle-patch', manifest.dsh?.bundle?.patch === './cordis.patch.yml', manifest.dsh?.bundle?.patch);
 check('manifest-engines-dsh', typeof manifest.engines?.dsh === 'string' && manifest.engines.dsh.includes('0.4.0-rc.2'), manifest.engines?.dsh);
 check('zero-custom-dependencies', !manifest.dependencies && !manifest.optionalDependencies && !manifest.peerDependencies, 'no dependencies/optionalDependencies/peerDependencies');
@@ -31,6 +32,8 @@ check('detail-meta', (() => {
   } catch { return false; }
 })(), 'locale + docs/DETAIL.md');
 check('icon-present', fs.existsSync(path.join(pkgDir, 'icon.svg')) && fs.readFileSync(path.join(pkgDir, 'icon.svg'), 'utf8').includes('<svg'), 'icon.svg');
+const genome = verifyGenome(pkgDir);
+check('genome-integrity', genome.ok, genome.errors.join('; ') || `${genome.files} pinned runtime files`);
 
 const libRoot = path.join(pkgDir, 'lib');
 const sourceFiles = [];
@@ -84,11 +87,12 @@ if (!anchor) {
       check('registry-default-weiyang', registry?.config?.default === 'weiyang', registry?.config?.default || 'not set');
       const inserts = entries.flatMap((entry) => entry?.insert || []);
       const rows = Object.fromEntries(inserts.map((row) => [row.id, row]));
-      check('rows-inserted-exactly-three', inserts.length === 3, inserts.map((row) => row.id).join(', '));
+      check('rows-inserted-exactly-four', inserts.length === 4, inserts.map((row) => row.id).join(', '));
       check('row-ids-distinct', new Set(inserts.map((row) => row.id)).size === inserts.length, 'unique row ids');
-      check('rows-exact', Boolean(rows['weiyang-evolve']) && Boolean(rows['weiyang-model-gateway']) && Boolean(rows['preset-weiyang']), Object.keys(rows).join(', '));
+      check('rows-exact', Boolean(rows['weiyang-evolve']) && Boolean(rows['weiyang-epigenome']) && Boolean(rows['weiyang-model-gateway']) && Boolean(rows['preset-weiyang']), Object.keys(rows).join(', '));
       check('no-engineering-rows', !rows['tool-weiyang'] && !rows['tool-weiyang-taihe'] && !rows['preset-engineering'], 'no engineering plugin rows');
-      check('host-rows-local', rows['weiyang-evolve']?.name === './lib/index.js' && rows['weiyang-model-gateway']?.name === './lib/model-gateway.js' && rows['preset-weiyang']?.name === '@deepseek-ai/dsh-agent-preset', 'local modules + agent-preset');
+      check('host-rows-local', rows['weiyang-evolve']?.name === './lib/index.js' && rows['weiyang-epigenome']?.name === './lib/epigenome-host.js' && rows['weiyang-model-gateway']?.name === './lib/model-gateway.js' && rows['preset-weiyang']?.name === '@deepseek-ai/dsh-agent-preset', 'local modules + agent-preset');
+      check('epigenome-config', rows['weiyang-epigenome']?.config?.enabled === true && rows['weiyang-epigenome']?.config?.presets?.includes('weiyang'), 'enabled + preset weiyang');
       const gateway = rows['weiyang-model-gateway']?.config || {};
       check('gateway-config', gateway.route === 'weiyang' && typeof gateway.providerName === 'string' && Array.isArray(gateway.models) && gateway.models.some((model) => model.id === 'auto' && Array.isArray(model.targets) && model.targets.length === 2), 'route weiyang + auto targets');
       const cfg = rows['preset-weiyang']?.config || {};
@@ -102,9 +106,9 @@ if (!anchor) {
       check('no-engineering-in-preset', !byId['weiyang_check'] && !byId['weiyang_taihe'] && !byId['weiyang_gist'] && !byId['preset-engineering'], 'no engineering tools/preset');
       check('no-package-skill-dir', !/baseUrl.*skills/.test(JSON.stringify(byId['skill-filesystem']?.config || {})), 'skill dirs are DSH-provided only');
       const persona = String(byId.persona?.config?.prefix || '');
-      check('persona-evolution-focus', /自进化|演化/.test(persona) && /weiyang_evolve/.test(persona) && /blueprint/.test(persona) && /runtime\.json/.test(persona) && /weiyang_models/.test(persona), `${persona.length} chars`);
+      check('persona-evolution-focus', /自进化|演化/.test(persona) && /weiyang_evolve/.test(persona) && /blueprint/.test(persona) && /runtime\.json/.test(persona) && /weiyang_models/.test(persona) && /weiyang_epigenome/.test(persona), `${persona.length} chars`);
       check('persona-no-inquiry-method', !/probe:priority|weiyang_check|weiyang_taihe|weiyang_gist|weiyang-playbook|大目标|小目标/.test(persona), 'no engineering/inquiry method in evolution persona');
-      check('tool-names-disjoint', !['weiyang_evolve', 'weiyang_models'].some((name) => ['weiyang', 'weiyang_check', 'weiyang_gist', 'weiyang_taihe'].includes(name)), 'tool names are distinct');
+      check('tool-names-disjoint', !['weiyang_evolve', 'weiyang_epigenome', 'weiyang_models'].some((name) => ['weiyang', 'weiyang_check', 'weiyang_gist', 'weiyang_taihe'].includes(name)), 'tool names are distinct');
     }
   }
 }

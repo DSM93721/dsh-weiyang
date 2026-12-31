@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "package": "@dsm93721/dsh-weiyang",
+  "version": "0.5.0",
+  "preset": "weiyang",
+  "files": [
+    {
+      "path": "cordis.patch.yml",
+      "sha256": "c70a89296616afe85e41b48b36d99fc4289a793d724659fa4d46339d04492953"
+    },
+    {
+      "path": "lib/epigenome-host.js",
+      "sha256": "32b9375c8f9e708aa0a7e03508a72707d1e31bd38fea2174d4bc0ee690032f45"
+    },
+    {
+      "path": "lib/epigenome.js",
+      "sha256": "bd15af9056e42918677fa232232bb6505b94a022d8460245efc281c376593ad6"
+    },
+    {
+      "path": "lib/evolution/blueprint.js",
+      "sha256": "12e27a6d6cb7b021a4aa46fe9eb6ae05f3059070f3d0eedf02acfaf27131afda"
+    },
+    {
+      "path": "lib/evolution/forge.js",
+      "sha256": "7578dd8d6c25633db9ddf4781afbee27b17834ed78ff9f19b2a95b2384d322fa"
+    },
+    {
+      "path": "lib/evolution/render.js",
+      "sha256": "38d51e83bd7394381427f83f97cac33e27997be1ab624445d960bba345d564b8"
+    },
+    {
+      "path": "lib/flow.js",
+      "sha256": "0c36d4948408f2d949c5d51e9173be5381a608d5e2eb53e46b2a813cecbb40bc"
+    },
+    {
+      "path": "lib/genome.js",
+      "sha256": "93dfa2767ea43284fff5fd3148933c0edd894a3cc101b660ffa618c37a3d26d4"
+    },
+    {
+      "path": "lib/index.js",
+      "sha256": "8a250da33703423ae849ed0e44010e070d53a41e15de933589d7b60c5894c70b"
+    },
+    {
+      "path": "lib/model-gateway.js",
+      "sha256": "f97df05b0818eeaa610f84e50e004945cddc9e88007b18f3d73ab9c8eccf72bb"
+    },
+    {
+      "path": "lib/model/adapter.js",
+      "sha256": "f12a98f6a6e2583b6fd8e1845d29cd7da9f6926adb5f254fe623965ce30ad2c1"
+    },
+    {
+      "path": "lib/model/catalog.js",
+      "sha256": "256d200bddfd299d7e791372e15252c889d899c12c4cfc8fdd177773ccf0f240"
+    },
+    {
+      "path": "lib/model/tool.js",
+      "sha256": "887797568750da84494e451e86ae74329494333307cab23fff9bdec4a6fecfc0"
+    },
+    {
+      "path": "lib/workspace.js",
+      "sha256": "ead54231846766295e2709d627f550f9ad4d412939ea856ece9896d1d1663968"
+    },
+    {
+      "path": "package.json",
+      "sha256": "d28476ea75e35f8936964f1191ae33700dd91bcf88070342294a9f425f65d26b"
+    }
+  ],
+  "hash": "7677cae381ad332bad67cc747faa53b8131e1fa1356645a02ba54ff71303df92"
+}

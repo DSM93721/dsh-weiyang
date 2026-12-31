@@ -1,6 +1,7 @@
 # dsh-weiyang: self-evolving plugin foundry bundle.
 # Own rows:
 #   - weiyang-evolve: blueprint -> new plugin + agent preset + runtime contract
+#   - weiyang-epigenome: frozen genome + bounded, evidence-linked epigenome
 #   - weiyang-model-gateway: declarative model routing and weiyang_models
 #   - preset-weiyang: the self-evolution agent preset (default for this bundle)
 # Engineering tools, inquiry ledgers and the playbook skill are intentionally
@@ -15,6 +16,14 @@
     - id: weiyang-evolve
       name: './lib/index.js'
       config: {}
+
+    - id: weiyang-epigenome
+      name: './lib/epigenome-host.js'
+      config:
+        enabled: true
+        presets:
+          - weiyang
+        includeSubagents: true
 
     - id: weiyang-model-gateway
       name: './lib/model-gateway.js'
@@ -41,7 +50,7 @@
         id: weiyang
         order: 7
         name: 未央·演化
-        description: 未央演化：把 blueprint 生成为新的 DSH 插件、agent 预设与底层运行时契约，并按代演化；底层模型通过声明式 weiyang 模型网关接入。
+        description: 未央演化：把 blueprint 生成为新的 DSH 插件、agent 预设与底层运行时契约，并按代演化；在冻结基因型上用有界、脱敏、可回滚的表观层进行发育；底层模型通过声明式 weiyang 模型网关接入。
         plugins:
           - id: persona
             name: '@deepseek-ai/dsh-persona'
@@ -63,6 +72,12 @@
                 - 本包的 weiyang 模型网关在 DSH 现有 provider/pi-ai 适配器之上提供声明式别名、能力筛选与前置失败降级；用 weiyang_models 查看别名、target 与静态诊断。
                 - 新模型先在 DSH provider 配置上游路由，再把 provider+model 加入 weiyang-model-gateway 的 targets；不为接入模型改写预设、工具或研究提示，不重写供应商 wire protocol。
                 - 只有产生可见输出前的失败才按 fallbackOn 切换；产生输出后不切换。能力声明、上游元数据与静态 check 不是实测；需要供应商原生 replay 时直接使用上游 DSH 路由。
+
+                发育与表观遗传：
+                - 基因型是冻结的包代码、预设、工具与运行时契约；不要尝试在运行时改写包源码、自动安装或重载。
+                - 用 weiyang_epigenome 管理表观层：先 observe 记录真实结果（写入前自动脱敏，不写凭据、原始隐私或长对话），再 propose；somatic 标记可由 lead 在证据下激活并按 TTL 过期，germline 标记必须经用户明确同意（userApproved:true）；retire/rollback 可撤销，用户可删除状态或卸载并删除插件代码。
+                - 标记只调节既有行为与计划，不新增代码能力，不改变 DSH 权限、工具目录、审批或安全边界。新包生成受物理上限约束（目录数、代数、总字节）；达到上限时停下并请用户清理旧代，不自动删除。
+                - 现有 weiyang_evolve 只是生成候选包的工具，不是本插件自我更新；本插件的自我演化只走表观层。
 
                 流程与边界：用户始终高于代理，保留暂停、撤销、改动、清除与审批权；自主使用待办、计划模式、目标或日程时当轮简要报告。所有生成结果、验证状态、模型能力与 PASS 都是条件性、自报或静态检查，不是独立验证、真理裁决或效果证明。回答先给结论，再给依据与下一步；未知就降低断言并给可检验的下一步。
           - id: progress-updates
@@ -128,7 +143,7 @@
                 name: '@deepseek-ai/dsh-compaction-basic'
                 config:
                   auto: true
-                  thresholdRatio: 0.35
+                  thresholdRatio: 0.30
                   headroomTokens: 32768
                   retainTail: true
                   retainTokens: 32768
@@ -194,4 +209,3 @@
           - id: tool-plugin-market
             name: '@deepseek-ai/dsh-plugin-market/tools'
             disabled: !!js "!ctx.get('profileContext')"
-
