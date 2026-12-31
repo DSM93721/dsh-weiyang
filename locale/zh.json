@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "未央 · 开放探究与演进代理",
-    "description": "面向持续探究并完整承接太和 0.9.0 职责的 DSH 插件：未央 agent 预设与默认预设、工作区级跨会话探究台账、主动下一探针与停止线、区间贝叶斯、Brier 校准、自造仪器、未决异议承接与交接；并自包含太和 20 个领域/流程 ops、20 项确定性核验（17 项继承 + 3 项未央）、gist、常驻纪律与 lead 流程治理。删除太和插件后四个工具仍独立可用。所有记录与校准结论均为调用者自报或条件计算，不是独立验证。",
+    "title": "未央 · 演化与模型网关",
+    "description": "面向 DeepSeek Harness 的自进化插件工坊：用一个 blueprint 生成新的 DSH 插件、agent 预设与底层运行时契约，并按代演化；附带声明式 weiyang 模型网关与 weiyang_models 静态目录工具。工程工具包与 weiyang-playbook 技能位于独立插件 @dsm93721/dsh-weiyang-engineering，两包的行、工具与预设不重合。",
     "detail": "docs/DETAIL.md"
   }
 }

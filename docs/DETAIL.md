@@ -1,41 +1,22 @@
-# 未央 · Weiyang
+# 未央 · 演化与模型网关
 
-未央是一个面向持续探究、并可完整承接太和 0.9.0 职责的 DSH 插件：它把“记下来”升级为“决定下一步”，也让删除太和插件后功能不断档。完整的对象、操作与核验清单见 [FEATURES.md](FEATURES.md)。安装后会出现：
+面向 DeepSeek Harness 的自进化插件工坊与声明式模型接入底座。
 
-- **未央 agent 预设**：六拍循环 + 继承的八纲与领域纪律 + lead 流程治理，按需加载 `weiyang-playbook` 技能；本版把 profile 默认预设设为未央。
-- **`weiyang` 工具**：工作区级、跨会话共享的探究台账与主动下一步控制器。
-- **`weiyang_taihe` 工具**：自包含的原太和 20 个领域/流程 ops；旧台账保留在原 `.dsh/taihe/sessions` 路径。卸载太和后旧会话可能不可恢复，可在新未央会话用 `weiyang_taihe{op:"status",args:{legacySessionId:"<旧 id>"}}` 只读旧台账。
-- **`weiyang_check` 工具**：无状态的 20 项确定性核验——原太和 17 项 + 未央区间贝叶斯、Brier 校准、探针优先级。
-- **`weiyang_gist` 工具**：本地有据抽取压缩。
+## 安装后出现
 
-## 六拍循环
+- **工具**：`weiyang_evolve`（blueprint → 新插件、agent 预设与运行时契约；按代演化）、`weiyang_models`（只读模型目录/静态检查）。
+- **预设**：**未央·演化**（id `weiyang`，本 bundle 的默认预设）。
+- **模型 route**：`weiyang`（别名 `auto`：`deepseek-flash` 主用，`deepseek-v4-pro` 前置失败 fallback）。
+- **流程工具**：计划/目标/日程（`tool-weiyang-flow`，预设作用域）。
 
-**布势 → 探针 → 取证 → 对辩 → 取舍 → 交接**
+## 自进化模式
 
-1. 用 `campaign.open` 建立问题、赌注、非目标、最强现状基线、成功/证伪判据、预算，以及至少一个主假设和一个 rival/null。
-2. 用 `probe.plan` 设计便宜、快、可判别的探针；先写预测和停止条件，再执行。
-3. 用 `probe.result` 记录观察、来源、访问层级和似然区间；自动更新假设的信念区间。
-4. 用 `contest` 保留最强反例；可以在决定前逐条处置，不让异议在交接时消失。
-5. 用 `decision` 固定选择：必须有现状/不作为基线、绊线、停止线；不可逆行动要写补偿。
-6. 用 `next` 看当前模式与排序探针，用 `brief` / `handoff` 交接开放假设、未决异议、探针、预算与校准。
+`weiyang_evolve{op:"map"}` 查看 blueprint 字段；`plan` → `scaffold` → `verify` → `evolve` 生成新的 `evolved/<id>-v<version>/`，每代包含 Host 插件、预设与 `runtime.json`；旧代保留，不覆盖。
 
-用 `weiyang{op:"map"}` 查全部字段与闸门。写调用可在 `args` 中带 `requestId`（同一 op 内唯一）幂等重放。记录存在当前工作区 `.dsh/weiyang/ledger.json`，同工作区会话共享、跨工作区隔离。
+## 两个独立插件
 
-## 它比“记账”多做什么
-
-- **跨会话连续性**：战役活在 workspace，不随某个会话结束。
-- **主动控制层**：`next` 按预算、停滞、未决异议、已计划探针给出当前模式；每次写入也返回下一步提示。
-- **可校准的不确定性**：先验/似然/后验用区间；Brier 与基线只根据已结算的自报预测计算。
-- **结构性防漏**：没有现状基线不能决定；开放异议不处置不能决定；自造仪器有边界与验证状态；交接自动带上开放项。
-- **删除太和后的连续性**：20 个领域/流程 ops、20 项确定性核验（17 项继承 + 3 项未央）、gist、常驻纪律与流程治理均在未央包内；默认预设改为未央。
-- **上下文取舍**：为完整承接，常驻文本回升到 persona 2,266 + guidance 2,771 = 5,037 字符（仍略短于太和 5,438），详细操作仍可按需加载 `weiyang-playbook`。
+工程工具、`weiyang-playbook` 技能与工程预设在独立包 `@dsm93721/dsh-weiyang-engineering`。本包不包含这些工具或预设，两个包的行 id、工具名、预设 id 不重合；本包设置默认预设，工程包不设置。
 
 ## 边界
 
-- 全部记录、预算、校准与“验证状态”均为调用者自报；工具不联网、不读心、不验证身份/证据/现实效果。
-- `weiyang_taihe` 与 `weiyang_check` 的继承核验仍只做结构/算术/状态规则检查；旧太和记录不自动迁移到工作区 ledger；删除 `.dsh/taihe/sessions` 会丢失旧数据。旧 `taihe` 会话在卸载插件后可能无法在 DSH 中重新打开；请先备份或在新未央会话中用 `legacySessionId` 只读。
-- 后验区间只在给定先验与似然内条件有效；`probe:priority` 是透明启发式，不是最优证明。
-- Brier 只是样本上的概率质量指标，不是智力、真理或独立认证；小样本与自报结算会限制解释。
-- 个人宗教/牧养、法律、医疗、安全或危机事项请先说明权限，给即时安全步骤，并转介合格当地专业人士/机构/紧急支持。
-
-安装或更新并重载后，在 **Plugins** 中查看“未央”；新会话默认进入“未央”，也可在预设菜单确认。现有会话保留启动时的预设修订，不能拿旧会话验证新预设。卸载太和前请先在未央新会话确认四个工具可用；旧台账需要保留时先备份。完整说明见包内 README、`docs/TAIHE-PARITY.md` 与 `docs/ARCHITECTURE.md`。
+生成的是 starter 脚手架；verify 只做静态检查，不执行生成代码、不证明真实安装、模型能力或领域效果。模型网关不重写供应商协议，不存凭据，代理会断开原生 replay。详见 [FEATURES.md](FEATURES.md)、[MODEL-ACCESS.md](MODEL-ACCESS.md) 与 [TESTING.md](TESTING.md)。

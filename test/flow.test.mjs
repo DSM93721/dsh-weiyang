@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { apply, FLOW_GUIDANCE, inject, name } from '../../lib/flow.js';
+import { apply, FLOW_GUIDANCE, inject, name } from '../lib/flow.js';
 
 function clone(value) {
   return value === undefined ? undefined : structuredClone(value);

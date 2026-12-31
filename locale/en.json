@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Weiyang — open inquiry and evolution agent",
-    "description": "A DSH plugin for sustained inquiry that also carries forward all Taihe 0.9.0 responsibilities: the Weiyang agent preset (default), a workspace-shared cross-session campaign ledger, next-probe/stop-line controller, interval Bayesian updates, Brier calibration, instrument registry, dissent carry-over and handoff, plus a self-contained Taihe-compatible 20-op domain/path ledger, 20 deterministic checks (17 inherited + 3 Weiyang), inherited gist, always-on discipline and lead flow governance. Removing the Taihe plugin leaves these tools self-contained. All records and calibration outcomes are caller-reported or conditional, not independent verification.",
+    "title": "Weiyang · Evolution & Model Gateway",
+    "description": "A self-evolving plugin foundry for DeepSeek Harness: turn one blueprint into a new DSH bundle with a Host plugin, an agent preset and a runtime contract, then evolve generations. Includes a declarative weiyang model gateway and the read-only weiyang_models catalog. Engineering tools and the weiyang-playbook skill live in the separate @dsm93721/dsh-weiyang-engineering plugin; row ids, tools and presets do not overlap.",
     "detail": "docs/DETAIL.md"
   }
 }
