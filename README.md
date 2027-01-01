@@ -5,16 +5,16 @@
 
 版本：**0.5.0**（MIT）。面向 DeepSeek Harness（DSH）**0.4.0-rc.2**。运行时零第三方依赖。
 
-这是两个独立插件中的**演化插件**。另一个是 `@dsm93721/dsh-weiyang-engineering`（未央识神：工程工具包、自动环境上下文、observe-only 代谢观测、会话级免疫疤痕反射与 `weiyang-playbook` 技能，不注册 agent 预设）。两个包可以同时安装：Host 行 id 与工具名不重合；本包不包含 `weiyang` / `weiyang_check` / `weiyang_gist` / `weiyang_taihe` / `weiyang_scar` 工具或工程预设。
+这是两个独立插件中的**演化插件**。另一个是 `@dsm93721/dsh-weiyang-engineering`（未央识神 0.19.0：自动化优先工程插件，保留 `weiyang_check` 计算器、`weiyang_watch` 视觉记忆与 `weiyang_scar`，并提供自动环境/代谢/免疫层；不注册 agent 预设）。两个包可以同时安装：Host 行 id 与工具名不重合；本包不包含 `weiyang_check` / `weiyang_watch` / `weiyang_scar` 工具或工程预设。
 
 ## 1. 两个插件如何分工
 
 | 包 | 行 id | 工具 | 预设 | 方法/重心 |
 |---|---|---|---|---|
 | `@dsm93721/dsh-weiyang`（本包） | `weiyang-evolve`、`weiyang-epigenome`、`weiyang-model-gateway`、`preset-weiyang` | `weiyang_evolve`、`weiyang_epigenome`、`weiyang_models` | `weiyang`（未央·演化） | 生成/演化新插件与运行时契约；冻结基因型上的发育/表观遗传层；声明式模型接入 |
-| `@dsm93721/dsh-weiyang-engineering` | `tool-weiyang`、`tool-weiyang-taihe`、`tool-weiyang-pnp`、`weiyang-env-context`、`weiyang-metabolism`、`weiyang-immune` | `weiyang`、`weiyang_check`、`weiyang_gist`、`weiyang_method`、`weiyang_verify`、`weiyang_taihe`、`pnp_lab`、`pnp_lfp`、`pnp_circuit`、`weiyang_scar` | 无（不注册预设；`weiyang-env-context`、`weiyang-metabolism` 与 `weiyang-immune` 默认仅对 `weiyang` 预设生效） | 工程计算、核验、方法台、事件驱动自动环境反馈、observe-only 代谢观测、会话级免疫疤痕反射、电脑操作、搜索与可选台账 |
+| `@dsm93721/dsh-weiyang-engineering` | `tool-weiyang`、`weiyang-env-context`、`weiyang-metabolism`、`weiyang-immune` | `weiyang_check`、`weiyang_watch`、`weiyang_scar` | 无（不注册预设；`weiyang-env-context`、`weiyang-metabolism` 与 `weiyang-immune` 默认仅对 `weiyang` 预设生效） | 确定性计算器、短期视觉记忆与智能补帧、事件驱动自动环境反馈、observe-only 代谢观测、会话级免疫疤痕反射 |
 
-本包会把 bundle 默认预设设为 `weiyang`；工程插件不注册预设，也不修改默认预设/模型。工程包 `0.6.0` 起，`weiyang-env-context` 默认在 `preset=weiyang` 下自动注入受限环境快照（预设、当前路由、轮次、上下文压力与累计用量桶）；`0.7.0` 起按需附加状态与事件反馈；`0.8.0` 起改用面向模型的 `key=value` 语法并按效用优先级分配预算；`0.9.0` 起 `weiyang_verify` 新增 `discover`/`gate` 编码项目闸门；`0.10.0` 起增加会话级免疫疤痕反射 `weiyang-immune` 与 `weiyang_scar`；`0.11.0` 起有纯 `./metabolism` API；`0.12.0` 起新增 observe-only 的 `weiyang-metabolism` Host 行（首条建立基线，仅随新累计用量更新，不持久化、不处理压缩、不阻断）。本包 `0.5.0` 的 `weiyang-epigenome` 是独立的开发/表观层，只写 workspace 的 `.weiyang/epigenome/`；它不改变预设、默认模型或网关路由。完整的分行核对见 `test/split-check.mjs`。
+本包会把 bundle 默认预设设为 `weiyang`；工程插件不注册预设，也不修改默认预设/模型。工程包 `0.6.0` 起，`weiyang-env-context` 默认在 `preset=weiyang` 下自动注入受限环境快照（预设、当前路由、轮次、上下文压力与累计用量桶）；`0.7.0` 起按需附加状态与事件反馈；`0.8.0` 起改用面向模型的 `key=value` 语法并按效用优先级分配预算；`0.10.0` 起增加会话级免疫疤痕反射 `weiyang-immune` 与 `weiyang_scar`；`0.11.0` 起有纯 `./metabolism` API；`0.12.0` 起新增 observe-only 的 `weiyang-metabolism` Host 行（首条建立基线，仅随新累计用量更新，不持久化、不处理压缩、不阻断）；`0.17.0` 起后台网络采样把单行 `net=` 提示注入 `weiyang:env`；`0.18.0` 起新增 `weiyang_watch` 短期视觉记忆，默认智能补帧只在图片已从当前请求消失时自动注入最近 1–2 帧；`0.19.0` 起裁剪为 4 条 Host 行/3 个工具（`weiyang_check`、`weiyang_watch`、`weiyang_scar`），移除台账、验证计划、太和领域记录、P/NP 实验台、gist 与独立网络探测工具。本包 `0.5.0` 的 `weiyang-epigenome` 是独立的开发/表观层，只写 workspace 的 `.weiyang/epigenome/`；它不改变预设、默认模型或网关路由。完整的分行核对见 `test/split-check.mjs`。
 
 ## 2. 自进化模式（主路径）
 
@@ -129,7 +129,7 @@ GitHub 源：<https://github.com/DSM93721/dsh-weiyang>。发布树只包含源�
 node:test                 34 passed / 0 failed
 registration smoke        PASS（weiyang_evolve + weiyang_epigenome + weiyang_models + route + cleanup）
 preset-check              33 passed / 0 failed / 0 skipped
-split-check               10 passed / 0 failed（与工程插件六行/工具/预设不重合）
+split-check               10 passed / 0 failed（与工程插件四行/3 个工具/预设不重合）
 ```
 
 工程插件的独立测试数字见其 README；两包测试互不替代。详细覆盖与未测边界见 [docs/TESTING.md](docs/TESTING.md)。

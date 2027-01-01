@@ -37,16 +37,16 @@ if (!fs.existsSync(path.join(sibling, 'cordis.patch.yml'))) {
     const presetIdOf = (rows) => rows.find((row) => row.id.startsWith('preset-'))?.config?.id;
     const ownPreset = presetIdOf(ownRows);
     check('own-preset-weiyang', ownPreset === 'weiyang', String(ownPreset));
-    const expectedEngRows = ['tool-weiyang', 'tool-weiyang-taihe', 'tool-weiyang-pnp', 'weiyang-env-context', 'weiyang-metabolism', 'weiyang-immune'];
+    const expectedEngRows = ['tool-weiyang', 'weiyang-env-context', 'weiyang-metabolism', 'weiyang-immune'];
     check('engineering-no-preset', engRows.length === expectedEngRows.length && expectedEngRows.every((id) => engRowIds.includes(id)) && !engRows.some((row) => row.id.startsWith('preset-') || row.name === '@deepseek-ai/dsh-agent-preset'), engRowIds.join(', '));
     check('engineering-env-context', engRows.some((row) => row.id === 'weiyang-env-context' && row.name === './lib/env-context.js' && row.config?.presets?.includes('weiyang')), 'weiyang-env-context + preset weiyang');
     check('engineering-metabolism', engRows.some((row) => row.id === 'weiyang-metabolism' && row.name === './lib/metabolism-host.js' && row.config?.presets?.includes('weiyang') && row.config?.enabled === true), 'weiyang-metabolism (observe-only) + preset weiyang');
     check('engineering-immune', engRows.some((row) => row.id === 'weiyang-immune' && row.name === './lib/immune.js' && row.config?.presets?.includes('weiyang') && row.config?.mode === 'enforce'), 'weiyang-immune + preset weiyang + enforce');
     check('only-evolution-sets-default', own.some((entry) => entry?.id === 'agent-preset-registry' && entry.config?.default === 'weiyang') && !eng.some((entry) => entry?.id === 'agent-preset-registry'), 'engineering does not override the default preset');
-    check('engineering-tools-not-in-evolution', !ownRowIds.includes('tool-weiyang') && !ownRowIds.includes('tool-weiyang-taihe') && !ownRowIds.includes('preset-engineering'), ownRowIds.join(', '));
+    check('engineering-tools-not-in-evolution', !ownRowIds.includes('tool-weiyang') && !ownRowIds.includes('preset-engineering'), ownRowIds.join(', '));
     check('evolution-tools-not-in-engineering', !engRowIds.includes('weiyang-evolve') && !engRowIds.includes('weiyang-model-gateway') && !engRowIds.includes('preset-weiyang'), engRowIds.join(', '));
     const ownTools = ['weiyang_evolve', 'weiyang_epigenome', 'weiyang_models'];
-    const engTools = ['weiyang', 'weiyang_check', 'weiyang_gist', 'weiyang_method', 'weiyang_verify', 'weiyang_taihe', 'pnp_lab', 'pnp_lfp', 'pnp_circuit', 'weiyang_scar'];
+    const engTools = ['weiyang_check', 'weiyang_watch', 'weiyang_scar'];
     check('tool-names-disjoint', !ownTools.some((name) => engTools.includes(name)), `${ownTools.join(',')} | ${engTools.join(',')}`);
   }
 }

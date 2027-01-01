@@ -20,7 +20,7 @@
 
 ## 两个独立插件
 
-工程工具与 `weiyang-playbook` 技能在独立包 `@dsm93721/dsh-weiyang-engineering`。该包不注册 agent 预设，并在工程包 0.6.0 起提供 `weiyang-env-context`：默认仅在本包的 `preset=weiyang` 下自动注入受限环境快照（路由、轮次、上下文压力与累计用量桶）；0.7.0 起按需增加状态与事件反馈；0.8.0 起改用面向模型的 `key=value` 语法并按效用优先级分配预算；0.9.0 起 `weiyang_verify` 新增 `discover`/`gate` 编码项目闸门；0.10.0 起增加会话级免疫疤痕反射 `weiyang-immune` 与 `weiyang_scar`；0.11.0 起有纯 `./metabolism` API；0.12.0 起增加 observe-only 的 `weiyang-metabolism` 行。本包不包含工程工具，两个包的行 id 与工具名不重合；本包设置默认预设，工程包不注册预设也不设置默认值。
+工程工具与 `weiyang-playbook` 技能在独立包 `@dsm93721/dsh-weiyang-engineering`。该包 0.19.0 起裁剪为自动化优先的 4 条 Host 行与 3 个工具（`weiyang_check`、`weiyang_watch`、`weiyang_scar`），不注册 agent 预设。自动层包括默认仅在本包 `preset=weiyang` 下注入的环境快照 `weiyang-env-context`（路由、轮次、压力/用量桶、粗粒度硬件、低频 `net=`、目标/计划/任务/团队/子代理/工作区/反馈）、observe-only 代谢行 `weiyang-metabolism`、会话级免疫疤痕反射 `weiyang-immune`，以及短期视觉记忆和默认智能补帧。本包不包含工程工具，两个包的行 id 与工具名不重合；本包设置默认预设，工程包不注册预设也不设置默认值。
 
 ## 边界
 

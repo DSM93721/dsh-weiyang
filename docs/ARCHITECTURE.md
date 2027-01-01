@@ -91,4 +91,4 @@ Agent (preset-weiyang)
 - 不存凭据/base URL/headers；blueprint 敏感形态拒绝；
 - 路径检查与符号链接拒绝；
 - 生成目录包含 `blueprint.json`、`runtime.json`、`evolution.json`，便于用户审阅与回滚；
-- 两个插件无共享文件或行；`test/split-check.mjs` 在两者并列时核对六行与工具不重合，并确认工程包不注册预设。
+- 两个插件无共享文件或行；`test/split-check.mjs` 在两者并列时核对工程包四行/3 个工具与演化包行/工具不重合，并确认工程包不注册预设。

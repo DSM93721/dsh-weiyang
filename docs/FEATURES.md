@@ -15,7 +15,7 @@
 | `lib/model/*` | 模型目录、能力筛选、适配器代理、模型工具 |
 | `lib/genome.js` / `lib/epigenome.js` | 基因型校验；有界、脱敏表观状态与表型 |
 
-本包不包含 `weiyang`、`weiyang_check`、`weiyang_gist`、`weiyang_taihe`、`weiyang_scar`、`weiyang-playbook` 或任何工程预设；工具与技能在 `@dsm93721/dsh-weiyang-engineering`，该包不注册 agent 预设，并从工程包 0.6.0 起提供默认作用于 `preset=weiyang` 的自动环境上下文行（0.7.0 起扩展为事件驱动反馈层，0.8.0 起使用面向模型的 key=value 与效用预算，0.9.0 起增加编码项目 discover/gate，0.10.0 起增加会话级免疫疤痕反射 `weiyang-immune`/`weiyang_scar`，0.11.0 起提供纯代谢 API，0.12.0 起增加 observe-only 的 `weiyang-metabolism` 行；该行不持久化、不处理压缩、不执行阻断）。
+本包不包含 `weiyang_check`、`weiyang_watch`、`weiyang_scar`、`weiyang-playbook` 或任何工程预设；工具与技能在 `@dsm93721/dsh-weiyang-engineering`。该包 0.19.0 起裁剪为自动化优先的 4 条 Host 行与 3 个工具：从 0.6.0 起提供默认作用于 `preset=weiyang` 的自动环境上下文行，0.10.0 起增加会话级免疫疤痕反射，0.11.0 起提供纯代谢 API，0.12.0 起增加 observe-only 的 `weiyang-metabolism` 行，0.17.0 起在环境层附加后台 `net=` 提示，0.18.0 起提供短期视觉记忆与默认智能补帧。该包不注册 agent 预设。
 
 ## 2. `weiyang_evolve`
 
@@ -110,7 +110,7 @@ test/smoke.mjs
 | 包 | Host 行 | 工具 | 预设 |
 |---|---|---|---|
 | 本包 | `weiyang-evolve`、`weiyang-epigenome`、`weiyang-model-gateway` | `weiyang_evolve`、`weiyang_epigenome`、`weiyang_models` | `weiyang` |
-| 工程包 | `tool-weiyang`、`tool-weiyang-taihe`、`tool-weiyang-pnp`、`weiyang-env-context`、`weiyang-metabolism`、`weiyang-immune` | `weiyang`、`weiyang_check`、`weiyang_gist`、`weiyang_method`、`weiyang_verify`、`weiyang_taihe`、`pnp_lab`、`pnp_lfp`、`pnp_circuit`、`weiyang_scar` | 无（不注册预设；`weiyang-env-context`、`weiyang-metabolism` 与 `weiyang-immune` 默认仅对 `weiyang` 预设生效） |
+| 工程包 | `tool-weiyang`、`weiyang-env-context`、`weiyang-metabolism`、`weiyang-immune` | `weiyang_check`、`weiyang_watch`、`weiyang_scar` | 无（不注册预设；`weiyang-env-context`、`weiyang-metabolism` 与 `weiyang-immune` 默认仅对 `weiyang` 预设生效） |
 
 两侧行 id 与工具名不重合，工程包不注册预设。`test/split-check.mjs` 在兄弟目录存在时读取两份 patch 并核对；单独安装本包时该项 SKIP。
 

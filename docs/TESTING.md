@@ -28,7 +28,7 @@ node test/generated-preset-check.mjs
 - evolve：patch 版本递增、显式版本、generation+1、父代保留、旧目录不变、错误 changes 拒绝；
 - verify：文件/契约/谱系检查、修改 package 版本后检出、静态-only；
 - 模型网关：配置、能力推导、别名元数据、筛选、图像优先、前置失败切换、输出后不切换、全失败、取消、注册/清理；
-- 预设/分工：Host 行精确、默认预设仅本包设置、工程工具不进入本包、两包六行/工具不重合、工程包不注册预设、工程代谢与免疫反射行不与本包行重合；
+- 预设/分工：Host 行精确、默认预设仅本包设置、工程工具不进入本包、两包四行/3 个工程工具不重合、工程包不注册预设、工程代谢与免疫反射行不与本包行重合；
 - 表观层：配置严格性；observe/propose/promote/retire/prune/rollback 生命周期；证据门槛；germline 需 `userApproved:true`；somatic TTL；状态与上下文脱敏；观测/标记上限与状态损坏、路径不安全、基因型不符 fail-closed；表型确定性与上下文注入；
 - 基因型：`genome.json` 清单、文件哈希、未登记/缺失文件、额外 lib 文件、损坏 manifest 检出；
 - 生成预算：目录上限、代数上限、总字节上限拒绝且不产生 staging/目标目录；
